@@ -18,6 +18,7 @@ A Chrome extension that shows your Claude plan usage in the toolbar. You see you
 ## Contents
 
 - [Install](#install)
+- [Supported accounts](#supported-accounts)
 - [Read the toolbar icon](#read-the-toolbar-icon)
 - [Read the popup](#read-the-popup)
 - [Privacy and permissions](#privacy-and-permissions)
@@ -28,6 +29,8 @@ A Chrome extension that shows your Claude plan usage in the toolbar. You see you
 ## Install
 
 You need Google Chrome and a claude.ai account with a paid plan. There is no build step.
+
+**No API key is necessary.** There is nothing to configure. The extension uses the claude.ai sign-in in your Chrome profile, and it finds your organization itself.
 
 1. Get the code. Clone the repository, or select **Code → Download ZIP** and extract the file.
 
@@ -49,6 +52,21 @@ You need Google Chrome and a claude.ai account with a paid plan. There is no bui
 **To remove:** select **Remove** on the same card. Chrome also deletes the data that the extension stored.
 
 Chrome does not sync unpacked extensions. Install the extension again on each computer.
+
+## Supported accounts
+
+The extension shows the usage of the person who is signed in. It is not tied to one account.
+
+| Account | Expected result |
+| --- | --- |
+| Paid plan with usage limits, such as Pro or Max | It should work. |
+| Team or Enterprise | It should work if claude.ai reports limits for you. |
+| Free | The popup probably shows "This account reports no plan limits". |
+| API account only (Claude Console) | It does not work. API usage is separate from claude.ai plan usage. |
+
+This table comes from the code. Not every account type has been tested.
+
+The extension shows one account and one organization at a time. If you switch organization in claude.ai, the numbers change at the next refresh.
 
 ## Read the toolbar icon
 
