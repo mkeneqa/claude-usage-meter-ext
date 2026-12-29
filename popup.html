@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="title">Claude usage</div>
+    <button id="refresh" title="Refresh now">↻</button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section id="hero" class="hero" hidden>
+    <svg viewBox="0 0 64 64" class="gauge">
+      <circle cx="32" cy="32" r="27" class="track" />
+      <circle cx="32" cy="32" r="27" class="arc" id="heroArc" />
+    </svg>
+    <div>
+      <div class="hero-pct" id="heroPct">–</div>
+      <div class="hero-sub" id="heroSub"></div>
+    </div>
+  </section>
+  <div id="paceNote" class="pace-note" hidden></div>
+
+  <section id="rows"></section>
+
+  <section id="apps" hidden>
+    <h3>This week by app</h3>
+    <div class="stack" id="stack"></div>
+    <div id="appRows"></div>
+  </section>
+
+  <section id="allowances"></section>
+
+  <footer>
+    <span id="updated"></span>
+    <a href="https://claude.ai/settings/usage" target="_blank">Usage page ↗</a>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

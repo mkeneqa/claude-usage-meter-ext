@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Usage Meter",
+  "version": "0.2.0",
+  "description": "Always-visible Claude plan usage (session + weekly limits) in your Chrome toolbar.",
+  "permissions": ["alarms", "storage", "scripting", "cookies"],
+  "host_permissions": ["https://claude.ai/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Claude usage",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
