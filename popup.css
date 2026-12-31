@@ -7,6 +7,8 @@
   :root { --bg: #1e1f22; --fg: #e6e6e6; --muted: #9aa0a6; --track: #34363b; --card: #26282c; }
 }
 * { box-sizing: border-box; }
+/* Without this rule, a class that sets `display` overrides the hidden attribute. */
+[hidden] { display: none !important; }
 body {
   margin: 0; width: 320px; padding: 12px 14px;
   font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
