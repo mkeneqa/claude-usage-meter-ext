@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Claude Usage Meter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Always-visible Claude plan usage (session + weekly limits) in your Chrome toolbar.",
   "permissions": ["alarms", "storage", "scripting", "cookies"],
   "host_permissions": ["https://claude.ai/*"],
