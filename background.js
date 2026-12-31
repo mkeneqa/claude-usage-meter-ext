@@ -1,5 +1,5 @@
 // background.js — polls usage, keeps the toolbar icon, badge and tooltip current.
-import { fetchUsage, levelColor, pace, fmtDuration, money } from './usage.js';
+import { fetchUsage, primaryLimit, levelColor, pace, fmtDuration, money } from './usage.js';
 
 const ALARM = 'refresh-usage';
 const PERIOD_MIN = 3; // gentle: the endpoint is rate-limited
@@ -62,10 +62,10 @@ async function doRefresh() {
 async function paint(state) {
   const u = state.usage;
   const limits = u?.limits ?? [];
-  const session = limits.find((l) => l.id === 'session');
+  const main = primaryLimit(limits);
   const weekly = limits.find((l) => l.id === 'weekly');
 
-  if (!session && !weekly) {
+  if (!main) {
     await chrome.action.setBadgeText({ text: state.code === 'auth' ? 'log' : '?' });
     await chrome.action.setBadgeBackgroundColor({ color: '#868e96' });
     await chrome.action.setTitle({
@@ -75,12 +75,14 @@ async function paint(state) {
   }
 
   const hot = Math.max(...limits.map((l) => l.pct));
-  await chrome.action.setBadgeText({ text: `${Math.round(session?.pct ?? weekly.pct)}` });
+  await chrome.action.setBadgeText({ text: `${Math.round(main.pct)}` });
   await chrome.action.setBadgeBackgroundColor({ color: state.ok ? levelColor(hot, u.meter) : '#868e96' });
   await chrome.action.setBadgeTextColor?.({ color: '#ffffff' });
 
   const imageData = {};
-  for (const size of [16, 32]) imageData[size] = drawIcon(size, session?.pct ?? 0, weekly?.pct ?? 0, u.meter);
+  // If the outer ring already shows the week, do not draw the inner ring.
+  const innerPct = main === weekly ? null : weekly?.pct ?? 0;
+  for (const size of [16, 32]) imageData[size] = drawIcon(size, main.pct, innerPct, u.meter);
   await chrome.action.setIcon({ imageData });
 
   // Hover tooltip = the quick read.
@@ -95,7 +97,7 @@ async function paint(state) {
   await chrome.action.setTitle({ title: lines.join('\n') });
 }
 
-function drawIcon(size, sessionPct, weeklyPct, meter) {
+function drawIcon(size, outerPct, innerPct, meter) {
   const c = new OffscreenCanvas(size, size);
   const g = c.getContext('2d');
   const cx = size / 2;
@@ -115,7 +117,7 @@ function drawIcon(size, sessionPct, weeklyPct, meter) {
       g.stroke();
     }
   };
-  ring(cx - lw / 2, sessionPct, levelColor(sessionPct, meter));
-  ring(cx - lw * 1.75, weeklyPct, '#7048e8');
+  ring(cx - lw / 2, outerPct, levelColor(outerPct, meter));
+  if (innerPct != null) ring(cx - lw * 1.75, innerPct, '#7048e8');
   return g.getImageData(0, 0, size, size);
 }

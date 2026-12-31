@@ -225,6 +225,12 @@ function credits(raw) {
 
 // ---- helpers shared with the UI ---------------------------------------------
 
+// The limit for the gauge, the outer ring and the badge. Some plans have no
+// 5-hour session limit. For those plans, use the weekly limit.
+export function primaryLimit(limits) {
+  return limits.find((l) => l.id === 'session') ?? limits.find((l) => l.id === 'weekly') ?? limits[0] ?? null;
+}
+
 export function pace(limit, now = Date.now()) {
   if (!limit.resetsAt || !limit.windowMs) return null;
   const remaining = new Date(limit.resetsAt).getTime() - now;

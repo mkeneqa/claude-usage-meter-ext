@@ -1,4 +1,4 @@
-import { normalize, pace, levelColor, fmtDuration, money, APP_COLORS } from './usage.js';
+import { normalize, primaryLimit, pace, levelColor, fmtDuration, money, APP_COLORS } from './usage.js';
 
 const $ = (id) => document.getElementById(id);
 const MOCK = new URLSearchParams(location.search).get('mock'); // dev only: ?mock=samples/usage.json
@@ -47,18 +47,19 @@ function render(state) {
     banner.textContent = 'This account reports no plan limits (Free plan?).';
   }
 
-  // hero = session window
-  const session = limits.find((l) => l.id === 'session');
-  $('hero').hidden = !session;
-  if (session) {
+  // hero = session window, or the week if the plan has no session limit
+  const main = primaryLimit(limits);
+  $('hero').hidden = !main;
+  if (main) {
     const circ = 2 * Math.PI * 27;
     const arc = $('heroArc');
-    arc.style.stroke = levelColor(session.pct, meter);
+    arc.style.stroke = levelColor(main.pct, meter);
     arc.style.strokeDasharray = circ;
-    arc.style.strokeDashoffset = circ * (1 - session.pct / 100);
-    $('heroPct').textContent = `${Math.round(session.pct)}%`;
-    const p = pace(session);
-    $('heroSub').textContent = p ? `of this session · resets in ${fmtDuration(p.remainingMs)}` : 'of this session';
+    arc.style.strokeDashoffset = circ * (1 - main.pct / 100);
+    $('heroPct').textContent = `${Math.round(main.pct)}%`;
+    const p = pace(main);
+    const scope = main.id === 'session' ? 'of this session' : main.id === 'weekly' ? 'of this week' : main.label;
+    $('heroSub').textContent = p ? `${scope} · resets in ${fmtDuration(p.remainingMs)}` : scope;
   }
 
   // claude.ai's own pace verdict for the week

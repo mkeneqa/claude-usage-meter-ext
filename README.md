@@ -76,9 +76,9 @@ The extension shows one account and one organization at a time. If you switch or
 
 | Part | Meaning |
 | --- | --- |
-| Outer ring | Your 5-hour session usage |
-| Inner purple ring | Your weekly usage for all models |
-| Badge number | Your session usage, in percent |
+| Outer ring | Your 5-hour session usage, or your weekly usage if your plan has no session limit |
+| Inner purple ring | Your weekly usage for all models. It is absent if the outer ring shows the week. |
+| Badge number | The same usage as the outer ring, in percent |
 | Badge color | Your **highest** limit: green, amber or red |
 | Gray badge | The last refresh failed, and the numbers are old |
 | `log` badge | You are not signed in to claude.ai |
@@ -96,9 +96,9 @@ Point to the icon to see each limit and the time until it resets.
 
 Click the icon to open the popup. From top to bottom, it shows:
 
-- **Session gauge.** Your usage in the current 5-hour window, and the time until it resets.
+- **Main gauge.** Your usage in the current 5-hour window, and the time until it resets. If your plan has no session limit, the gauge shows your week.
 - **Pace note.** The message that claude.ai supplies about your week.
-- **Limit bars.** One bar for the session, one for the week, and one for each model with its own weekly limit.
+- **Limit bars.** One bar for the session (if your plan has a session limit), one for the week, and one for each model with its own weekly limit.
 - **This week by app.** The share of your weekly usage that each app used, and the percentage of your limit.
 - **Credits.** Promotional credits in dollars, and usage credits if you turned them on.
 
@@ -155,6 +155,7 @@ flowchart LR
 | `usage.js` | Requests, response parsing and shared helpers |
 | `popup.html`, `popup.css`, `popup.js` | The popup |
 | `samples/usage.json` | Invented data for development |
+| `samples/usage-no-session.json` | The same data without a session limit |
 
 ## Troubleshooting
 
@@ -175,6 +176,7 @@ To see the popup with sample data:
 
 1. Start a static file server in the project folder, for example `npx http-server -p 8080`.
 2. Open `http://localhost:8080/popup.html?mock=samples/usage.json`.
+3. To see a plan with no session limit, use `mock=samples/usage-no-session.json`.
 
 The sample uses fixed reset dates in January 2030. Change `resets_at` to a time in the near future to see realistic pace marks.
 
